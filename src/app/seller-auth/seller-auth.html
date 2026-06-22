@@ -1,0 +1,47 @@
+<div class="seller-auth">
+  <div *ngIf="!showLogin" class="sign-up">
+    <h1>Seller Sign-Up</h1>
+    <form
+      #sellerSignUp="ngForm"
+      (ngSubmit)="signUp(sellerSignUp.value)"
+      action=""
+      class="common-form"
+    >
+      <input class="form-input" name="name" ngModel type="text" placeholder="Enter Name" required />
+      <input
+        class="form-input"
+        name="password"
+        ngModel
+        type="password"
+        placeholder="Enter Password"
+        required
+      />
+      <input class="form-input" name="email" ngModel type="email" placeholder="Enter Email" required />
+      <button class="form-button">SignUp</button>
+      <a class="auth-toggle-link" (click)="openLogin()">Already have account ? Click to Login</a>
+    </form>
+  </div>
+
+  <!--login-area-->
+  <div *ngIf="showLogin" class="login">
+    <h1>Seller Login</h1>
+    <p>{{authError}}</p>
+    <form
+      #sellerLogin="ngForm"
+      (ngSubmit)="login(sellerLogin.value)"
+      action=""
+      class="common-form"
+    >
+      <input class="form-input" name="email" ngModel type="email" placeholder="Enter Email" />
+      <input
+        class="form-input"
+        name="password"
+        ngModel
+        type="password"
+        placeholder="Enter Password"
+      />
+      <button class="form-button">Login</button>
+      <a class="auth-toggle-link" (click)="openSignUp()">Don't have account ? Click to SignUp</a>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<section class="pd" *ngIf="productData as p; else state">
+  <div class="pd-grid">
+    <div class="pd-media">
+      <img class="pd-img" [src]="p.image" [alt]="p.name" loading="lazy" />
+    </div>
+
+    <div class="pd-info">
+      <a class="pd-back" routerLink="/">Back to products</a>
+
+      <h1 class="pd-title">{{ p.name }}</h1>
+      <div class="pd-price">₹{{ p.price }}</div>
+
+      <div class="pd-meta">
+        <span class="pd-chip">{{ p.category }}</span>
+        <span class="pd-dot" aria-hidden="true"></span>
+        <span class="pd-color" [style.background]="p.color" [title]="p.color" aria-label="Color"></span>
+      </div>
+
+      <p class="pd-desc">{{ p.description }}</p>
+
+      <div class="pd-actions">
+        <button class="btn primary" type="button">Buy Now</button>
+        <button class="btn" type="button">Add to Cart</button>
+      </div>
+
+      <div class="pd-qty">
+        <div class="label">Quantity</div>
+        <div class="qty-control" role="group" aria-label="Quantity">
+          <button type="button" (click)="decrementQty()" [disabled]="quantity <= 1">-</button>
+          <input
+            type="number"
+            [value]="quantity"
+            min="1"
+            inputmode="numeric"
+            (change)="onQtyChange($event)"
+          />
+          <button type="button" (click)="incrementQty()">+</button>
+        </div>
+      </div>
+
+      <div class="pd-note">
+        <div class="title">Tip</div>
+        <div class="text">This is a demo UI. Cart and checkout can be wired next.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #state>
+  <div class="pd-state">
+    <div class="pd-loading" *ngIf="loading">Loading product…</div>
+    <div class="pd-error" *ngIf="!loading && error">{{ error }}</div>
+  </div>
+</ng-template>

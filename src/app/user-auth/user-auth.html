@@ -1,0 +1,36 @@
+<div class="user-auth">
+  <div class="user-signup" *ngIf="!toggleForm">
+    <h1>User Sign-up</h1>
+    <form class="common-form" action="" #userSignUp="ngForm" (ngSubmit)="signUp(userSignUp.value)">
+      <input class="form-input" type="text" placeholder="Enter your name" name="name" ngModel />
+      <input class="form-input" type="email" placeholder="Enter your email" name="email" ngModel />
+      <input
+        class="form-input"
+        type="password"
+        placeholder="Enter your password"
+        name="password"
+        ngModel
+      />
+      <button class="form-button">Sign Up</button>
+       <p>Already have account ? <a class="auth-toggle-link" (click)="openLogin()">Click here to login</a></p>
+    </form>
+  </div>
+  <div class="user-login" *ngIf="toggleForm">
+    <h1>User Login</h1>
+    <form class="common-form" action="" #userLogin="ngForm" (ngSubmit)="login(userLogin.value)">
+      <input class="form-input" type="email" placeholder="Enter your email" name="email" required ngModel #email="ngModel" />
+      <p class="invalid-input"><span *ngIf="email.invalid && email.touched">Please Enter valid Email</span></p>
+      <input
+        class="form-input"
+        type="password"
+        required
+        placeholder="Enter your password"
+        name="password"
+        #password="ngModel"
+        ngModel
+      />
+      <button class="form-button">Login</button>
+       <p>Don't have account ? <a class="auth-toggle-link" (click)="openSignup()">Click here to signup</a></p>
+    </form>
+  </div>
+</div>

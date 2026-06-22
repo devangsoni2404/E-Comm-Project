@@ -1,0 +1,30 @@
+<section class="search-wrap" *ngIf="results$ | async as results">
+  <div class="search-head">
+    <h2 class="title">Search</h2>
+    <p class="subtitle" *ngIf="query$ | async as q">Results for “{{ q }}”</p>
+  </div>
+
+  <ng-container *ngIf="results.length; else empty">
+    <div class="row search-item" *ngFor="let item of results">
+      <div class="col-sm-3">
+        <a [routerLink]="['/details', item.id]"><img [src]="item.image" [alt]="item.name" /></a>
+      </div>
+      <div class="col-sm-8 details">
+        <h6><a [routerLink]="['/details', item.id]">{{ item.name }}</a></h6>
+        <p><b>Price: {{ item.price }}</b></p>
+        <p>
+          <span>Color: {{ item.color }}</span>
+          <span>Category: {{ item.category }}</span>
+        </p>
+        <p>{{ item.description }}</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #empty>
+    <div class="empty">
+      <p>No products found.</p>
+      <p class="muted">Try searching with another keyword (example: mobile, laptop, shoes).</p>
+    </div>
+  </ng-template>
+</section>

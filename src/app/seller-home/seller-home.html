@@ -1,0 +1,43 @@
+<div class="product-list">
+  <h1>Product List</h1>
+  <p class="message-p">{{ productMessage }}</p>
+  <div class="table-wrap">
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th class="col-image">Image</th>
+          <th>Name</th>
+          <th class="col-price">Price</th>
+          <th>Color</th>
+          <th>Category</th>
+          <th class="col-desc">Description</th>
+          <th class="col-action">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of productList">
+          <td class="col-image"><img class="product-img" [src]="item.image" alt="" /></td>
+          <td class="cell-strong">{{ item.name }}</td>
+          <td class="col-price">{{ item.price }}</td>
+          <td>{{ item.color }}</td>
+          <td>{{ item.category }}</td>
+          <td class="col-desc">{{ item.description }}</td>
+          <td class="col-action">
+            <button
+              type="button"
+              class="icon-btn danger"
+              (click)="deleteProduct(item.id)"
+              aria-label="Delete product"
+              title="Delete"
+            >
+              <fa-icon [icon]="deleteIcon"></fa-icon>
+            </button>
+            <a routerLink="/seller-update-product/{{item.id}}">
+              <fa-icon [icon]="updateIcon"></fa-icon>
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

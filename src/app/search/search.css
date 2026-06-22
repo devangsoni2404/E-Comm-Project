@@ -1,0 +1,50 @@
+.search-wrap {
+  max-width: 980px;
+  margin: 16px auto;
+}
+
+.search-head {
+  padding: 8px 0 10px;
+}
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: #4b5563;
+}
+
+.search-item{
+    width: 800px;
+    margin: 25px auto;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+.search-item img{
+    width: 100%;
+    object-fit: contain;
+    height: 150px;
+}
+.search-item h6{
+    color: blueviolet;
+    font-size: 24px;
+}
+.search-item p{
+    margin-bottom: 5px;
+}
+.search-item span{margin-right: 10px;}
+
+.empty {
+  margin: 22px auto;
+  padding: 18px;
+  border: 1px dashed rgba(138, 43, 226, 0.35);
+  background: rgba(138, 43, 226, 0.05);
+  border-radius: 12px;
+}
+
+.muted {
+  color: #6b7280;
+  margin: 6px 0 0;
+}

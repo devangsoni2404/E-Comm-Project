@@ -1,0 +1,75 @@
+<div class="add-product">
+  <h1>Add New Product</h1>
+
+  <p class="message-p" *ngIf="addProductMessage">
+    {{addProductMessage}}
+  </p>
+
+  <form
+  #addProduct="ngForm"
+  (ngSubmit)="submit(addProduct.value, addProduct)"
+  class="common-form">
+
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Enter Product Name"
+      name="name"
+      ngModel
+      required
+    />
+
+    <input
+      type="number"
+      class="form-input"
+      placeholder="Enter Product Price"
+      name="price"
+      ngModel
+      required
+    />
+
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Enter Product Category"
+      name="category"
+      ngModel
+      required
+    />
+
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Enter Product Color"
+      name="color"
+      ngModel
+      required
+    />
+
+    <textarea
+      class="form-input"
+      placeholder="Enter Product Description"
+      name="description"
+      ngModel
+      required
+    ></textarea>
+
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Enter Product Image URL"
+      name="image"
+      ngModel
+      required
+    />
+
+    <button
+      type="submit"
+      class="form-button"
+      [disabled]="addProduct.invalid"
+    >
+      Add Product
+    </button>
+
+  </form>
+</div>

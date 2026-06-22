@@ -1,0 +1,114 @@
+.app-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-nav h1 {
+  color: blueviolet;
+  margin: 0;
+  font-size: 40px;
+}
+.app-nav .nav-search {
+  flex: 1;
+  display: flex;
+  margin-left: 4%;
+  margin-right: 4%;
+  max-width: 520px;
+  background: #f8f2ff;
+  border: 1px solid rgba(138, 43, 226, 0.35);
+  border-radius: 999px;
+  padding: 4px;
+  box-shadow: 0 6px 18px rgba(138, 43, 226, 0.08);
+}
+
+.app-nav .nav-search input {
+  flex: 1;
+  color: #3d1d6b;
+  border: none;
+  height: 36px;
+  background: transparent;
+  padding: 0 14px;
+  outline: none;
+}
+
+.app-nav .nav-search button{
+  color: #ffffff;
+  border: none;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6a0dad, #9b5de5);
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.app-nav .nav-search button:hover {
+  filter: brightness(1.05);
+}
+
+.app-nav .nav-search input::placeholder {
+  color: rgba(61, 29, 107, 0.55);
+}
+
+.app-nav ul {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.app-nav ul li{
+    padding-left: 15px;
+    padding-top: 15px;
+}
+
+.app-nav ul a {
+    text-decoration: none;
+    color: blueviolet;
+    cursor: pointer;
+}
+
+h1 a{
+  color: blueviolet;
+  text-decoration: none;
+}
+
+.suggested-search{
+  position: absolute;
+  top: 52px;
+  z-index: 10;
+  display: list-item !important;
+  border: 1px solid rgba(138, 43, 226, 0.35);
+  background-color: #fff;
+  width: 320px;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(138, 43, 226, 0.12);
+}
+.suggested-search li {
+  padding: 8px 10px;
+  border: 1px solid #eee;
+}
+.suggested-search li a{
+  cursor: pointer;
+  color: blueviolet;
+}
+
+@media (max-width: 900px) {
+  .app-nav {
+    flex-wrap: wrap;
+  }
+  .app-nav .nav-search {
+    order: 3;
+    flex: 1 1 100%;
+    margin: 8px 0 0;
+  }
+  .suggested-search {
+    width: 100%;
+  }
+}
