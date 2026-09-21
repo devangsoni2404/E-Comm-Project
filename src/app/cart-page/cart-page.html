@@ -1,0 +1,67 @@
+
+<div class="cart-page">
+  <div class="cart-header">
+    <div class="cart-header-copy">
+      <p class="cart-kicker">Shopping Bag</p>
+      <h1>Your Cart</h1>
+    </div>
+    <span class="cart-count">{{ cartData?.length || 0 }} item(s)</span>
+  </div>
+
+  <div class="cart-layout">
+    <div class="cart-items">
+      <div class="cart-item" *ngFor="let cart of cartData">
+        <div class="cart-image-box">
+          <img [src]="cart.image" [alt]="cart.name" loading="lazy" />
+        </div>
+
+        <div class="cart-details">
+          <div class="cart-top-row">
+            <h3>{{ cart.name }}</h3>
+            <button class="remove-btn" type="button" (click)="removeToCart(cart.id)">
+              Remove
+            </button>
+          </div>
+
+          <div class="cart-meta-row">
+            <div class="meta-box">
+              <span>Price</span>
+              <strong>₹{{ cart.price }}</strong>
+            </div>
+            <div class="meta-box">
+              <span>Quantity</span>
+              <strong>{{ cart.quantity }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="cart-summary">
+      <h3>Order Summary</h3>
+      <ul>
+        <li>
+          <span>Amount</span>
+          <span>₹{{ priceSummary.price }}</span>
+        </li>
+        <li>
+          <span>Tax</span>
+          <span>₹{{ priceSummary.tax }}</span>
+        </li>
+        <li>
+          <span>Delivery</span>
+          <span>₹{{ priceSummary.delivery }}</span>
+        </li>
+        <li>
+          <span>Discount</span>
+          <span>-₹{{ priceSummary.discount }}</span>
+        </li>
+        <li class="total-row">
+          <span>Total</span>
+          <span>₹{{ priceSummary.total }}</span>
+        </li>
+      </ul>
+      <button type="button" class="checkout-btn" (click)="checkout()">Checkout</button>
+    </aside>
+  </div>
+</div>

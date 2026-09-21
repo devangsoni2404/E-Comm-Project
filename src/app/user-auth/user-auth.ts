@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Login, SignUp } from '../data-type';
+import { CardData, Login, ProductData, SignUp } from '../data-type';
 import { User } from '../services/user';
+import { Product } from '../services/product';
 
 @Component({
   selector: 'app-user-auth',
@@ -13,8 +14,13 @@ import { User } from '../services/user';
 })
 export class UserAuth {
   toggleForm = false;
+  authError: string = '';
 
-  constructor(private userService: User) {}
+  constructor(
+    private userService: User,
+    private changeRef: ChangeDetectorRef,
+    private productService: Product,
+  ) {}
 
   ngOnInit() {
     this.userService.userAuthReload();
@@ -26,8 +32,15 @@ export class UserAuth {
   }
 
   login(val: Login) {
-    console.log(val);
     this.userService.userLogin(val);
+    this.userService.invalidUserAuth.subscribe((result) => {
+      if (result) {
+        this.authError = 'Please Enter valid User Details';
+        this.changeRef.detectChanges();
+      } else {
+        this.localCartToRemoteCart();
+      }
+    });
   }
 
   openLogin() {
@@ -36,5 +49,39 @@ export class UserAuth {
 
   openSignup() {
     this.toggleForm = !this.toggleForm;
+  }
+
+  localCartToRemoteCart() {
+    let data = localStorage.getItem('localCart');
+    let user = localStorage.getItem('user');
+    let userId = user && JSON.parse(user).id;
+    if (data) {
+      let cartDetails: ProductData[] = JSON.parse(data);
+
+      console.log(user);
+
+      cartDetails.forEach((product: ProductData, index: number) => {
+        let cartData: CardData = {
+          ...product,
+          productId: product.id,
+          userId,
+        };
+
+        delete (cartData as Partial<CardData>).id;
+
+        setTimeout(() => {
+          this.productService.addToCart(cartData).subscribe((result) => {
+            console.log('Added to DB Successfully');
+          });
+          if (cartDetails.length === index + 1) {
+            localStorage.removeItem('localCart');
+          }
+        }, 500);
+      });
+    }
+
+    setTimeout(() => {
+      this.productService.getCartList(userId);
+    }, 2000);
   }
 }

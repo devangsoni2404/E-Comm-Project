@@ -20,7 +20,8 @@
 
       <div class="pd-actions">
         <button class="btn primary" type="button">Buy Now</button>
-        <button class="btn" type="button">Add to Cart</button>
+        <button class="btn" type="button" *ngIf="!removeToCart"  (click)="AddToCart()">Add to Cart</button>
+        <button class="btn" type="button" *ngIf="removeToCart" (click)="RemoveToCart(p.id)">Remove To Cart</button>
       </div>
 
       <div class="pd-qty">

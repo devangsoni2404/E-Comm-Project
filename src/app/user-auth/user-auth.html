@@ -18,6 +18,7 @@
   <div class="user-login" *ngIf="toggleForm">
     <h1>User Login</h1>
     <form class="common-form" action="" #userLogin="ngForm" (ngSubmit)="login(userLogin.value)">
+      <p class="error-p">{{authError}}</p>
       <input class="form-input" type="email" placeholder="Enter your email" name="email" required ngModel #email="ngModel" />
       <p class="invalid-input"><span *ngIf="email.invalid && email.touched">Please Enter valid Email</span></p>
       <input
@@ -29,7 +30,7 @@
         #password="ngModel"
         ngModel
       />
-      <button class="form-button">Login</button>
+      <button [disabled]="userLogin.invalid" class="form-button">Login</button>
        <p>Don't have account ? <a class="auth-toggle-link" (click)="openSignup()">Click here to signup</a></p>
     </form>
   </div>

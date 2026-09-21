@@ -1,0 +1,47 @@
+<div class="checkout-page">
+  <div class="checkout-header">
+    <p class="checkout-kicker">Secure Checkout</p>
+    <h1>Checkout</h1>
+  </div>
+
+  <div class="checkout-layout">
+    <section class="checkout-form-card">
+      <div class="section-heading">
+        <h3>Shipping Details</h3>
+      </div>
+
+      <p class="message-p" *ngIf="orderMsg">{{ orderMsg }}</p>
+
+      <form #orderData="ngForm" class="checkout-form" (ngSubmit)="orderNow(orderData.value)">
+        <label>
+          <span>Email</span>
+          <input type="text" class="form-input" name="email" placeholder="Enter User Email" ngModel />
+        </label>
+
+        <label>
+          <span>Address</span>
+          <input type="text" class="form-input" name="address" placeholder="Enter User Address" ngModel />
+        </label>
+
+        <label>
+          <span>Contact</span>
+          <input type="text" class="form-input" name="contact" placeholder="Enter contact details" ngModel />
+        </label>
+
+        <button class="checkout-btn" type="submit">Order Now</button>
+      </form>
+    </section>
+
+    <aside class="checkout-summary-card">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Total Amount</span>
+        <strong>₹{{ totalPrice }}</strong>
+      </div>
+      <div class="summary-row payment-row">
+        <span>Payment Method</span>
+        <strong>Cash on Delivery</strong>
+      </div>
+    </aside>
+  </div>
+</div>

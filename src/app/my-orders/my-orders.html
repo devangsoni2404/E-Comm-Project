@@ -1,0 +1,39 @@
+<div class="my-orders-page">
+  <div class="orders-header">
+    <p class="orders-kicker">Your Purchases</p>
+    <h1>My Orders</h1>
+  </div>
+
+  <div class="orders-table" *ngIf="orderData?.length; else emptyOrders">
+    <div class="orders-head">
+      <span>Orders</span>
+      <span>Order Id</span>
+      <span>Price</span>
+      <span>Status</span>
+      <span>Action</span>
+    </div>
+
+    <div class="orders-row" *ngFor="let order of orderData">
+      <div class="order-thumb">
+        <img
+          class="order-img"
+          src="https://www.clipartmax.com/png/middle/210-2106541_track-my-order-beach-volleyball.png"
+          alt="Order item"
+        />
+      </div>
+      <div class="order-id">#{{ order.id }}</div>
+      <div class="order-price">₹{{ order.totalPrice }}</div>
+      <div class="order-status"><span>In Progress</span></div>
+      <div class="order-action">
+        <button class="cancel-btn" type="button" (click)="cancelOrder(order.id)">Cancel Order</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyOrders>
+    <div class="empty-orders">
+      <h3>No orders yet</h3>
+      <p>Your recent purchases will appear here.</p>
+    </div>
+  </ng-template>
+</div>
